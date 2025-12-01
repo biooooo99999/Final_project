@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction Result - EMNIST</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Prediction Result</h1>
+            <a href="/" class="back-button">← Upload Another Image</a>
+        </header>
+
+        <div class="result-section">
+            <div class="image-display">
+                <h3>Your Image:</h3>
+                <img src="data:image/png;base64,{{ image_data }}" alt="Uploaded character" class="processed-image">
+            </div>
+
+            <div class="prediction-result">
+                <div class="prediction-card {% if confidence > 0.7 %}high-confidence{% elif confidence > 0.3 %}medium-confidence{% else %}low-confidence{% endif %}">
+                    <h2>Prediction: <span class="predicted-char">{{ prediction }}</span></h2>
+                    <div class="confidence">
+                        <strong>Confidence:</strong> {{ "%.2f"|format(confidence * 100) }}%
+                    </div>
+                    <div class="label-info">
+                        <strong>Label:</strong> {{ label }}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="action-buttons">
+            <a href="/" class="button">Upload Another Image</a>
+        </div>
+    </div>
+</body>
+</html>

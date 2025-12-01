@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EMNIST Character Recognition</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>EMNIST Character Recognition</h1>
+            <p>Upload a 28×28 BMP image of a character/digit to classify it</p>
+        </header>
+
+        <div class="upload-section">
+            <form id="uploadForm" action="/predict" method="post" enctype="multipart/form-data">
+                <div class="file-input-wrapper">
+                    <input type="file" id="file" name="file" accept=".bmp" required>
+                    <label for="file" class="file-label">
+                        <span class="file-button">Choose BMP File</span>
+                        <span class="file-name">No file chosen</span>
+                    </label>
+                </div>
+                <button type="submit" class="predict-button">Predict Character</button>
+            </form>
+        </div>
+
+        <div class="info-section">
+            <h3>Supported Characters:</h3>
+            <div class="characters-list">
+                <div class="char-group">
+                    <strong>Digits:</strong> 0-9
+                </div>
+                <div class="char-group">
+                    <strong>Uppercase:</strong> A-Z
+                </div>
+                <div class="char-group">
+                    <strong>Lowercase:</strong> a-z
+                </div>
+            </div>
+
+            <div class="tips">
+                <h4>Tips for best results:</h4>
+                <ul>
+                    <li>Use 28×28 pixel BMP images</li>
+                    <li>White characters on black background work best</li>
+                    <li>Ensure character is centered and clear</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Update file name display
+        document.getElementById('file').addEventListener('change', function(e) {
+            const fileName = e.target.files[0] ? e.target.files[0].name : 'No file chosen';
+            document.querySelector('.file-name').textContent = fileName;
+        });
+    </script>
+</body>
+</html>
